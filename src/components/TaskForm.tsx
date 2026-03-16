@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Task, TaskInput } from '@/interfaces/Task';
+import { useState, useEffect } from "react";
+import { Task, TaskInput } from "@/interfaces/Task";
 
 interface TaskFormProps {
   onSubmit: (task: TaskInput) => void;
@@ -7,14 +7,14 @@ interface TaskFormProps {
   isEditing?: boolean;
 }
 
-export const TaskForm: React.FC<TaskFormProps> = ({ 
-  onSubmit, 
+export const TaskForm: React.FC<TaskFormProps> = ({
+  onSubmit,
   initialTask,
-  isEditing = false 
+  isEditing = false,
 }) => {
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [error, setError] = useState('');
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (initialTask) {
@@ -25,10 +25,10 @@ export const TaskForm: React.FC<TaskFormProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     if (!title.trim()) {
-      setError('Task title is required');
+      setError("Task title is required");
       return;
     }
 
@@ -40,15 +40,18 @@ export const TaskForm: React.FC<TaskFormProps> = ({
 
     // Reset form only if not editing
     if (!isEditing) {
-      setTitle('');
-      setDescription('');
+      setTitle("");
+      setDescription("");
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-6 mb-6">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-lg shadow-md p-6 mb-6"
+    >
       <h2 className="text-2xl font-bold text-gray-800 mb-4">
-        {isEditing ? 'Edit Task' : 'Add New Task'}
+        {isEditing ? "Edit Task" : "Add New Task"}
       </h2>
 
       {error && (
@@ -59,7 +62,10 @@ export const TaskForm: React.FC<TaskFormProps> = ({
 
       <div className="space-y-4">
         <div>
-          <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="title"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Task Title <span className="text-red-500">*</span>
           </label>
           <input
@@ -73,7 +79,10 @@ export const TaskForm: React.FC<TaskFormProps> = ({
         </div>
 
         <div>
-          <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="description"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Description
           </label>
           <textarea
@@ -90,7 +99,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
           type="submit"
           className="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:scale-105"
         >
-          {isEditing ? 'Update Task' : 'Add Task'}
+          {isEditing ? "Update Task" : "Add Task"}
         </button>
       </div>
     </form>

@@ -1,4 +1,4 @@
-import { Task } from '@/interfaces/Task';
+import { Task } from "@/interfaces/Task";
 
 interface TaskItemProps {
   task: Task;
@@ -13,18 +13,16 @@ export const TaskItem: React.FC<TaskItemProps> = ({
   onDelete,
   onToggle,
 }) => {
-  const formattedDate = new Date(task.updatedAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
+  const formattedDate = new Date(task.updatedAt).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
   });
 
   return (
     <div
       className={`bg-white rounded-lg shadow-md p-4 mb-3 transition-all duration-200 hover:shadow-lg border-l-4 ${
-        task.completed
-          ? 'border-l-green-500 bg-gray-50'
-          : 'border-l-blue-500'
+        task.completed ? "border-l-green-500 bg-gray-50" : "border-l-blue-500"
       }`}
     >
       <div className="flex items-start gap-4">
@@ -40,9 +38,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
         <div className="flex-1 min-w-0">
           <h3
             className={`text-lg font-semibold mb-1 ${
-              task.completed
-                ? 'text-gray-500 line-through'
-                : 'text-gray-800'
+              task.completed ? "text-gray-500 line-through" : "text-gray-800"
             }`}
           >
             {task.title}
@@ -50,17 +46,13 @@ export const TaskItem: React.FC<TaskItemProps> = ({
           {task.description && (
             <p
               className={`text-sm mb-2 ${
-                task.completed
-                  ? 'text-gray-400 line-through'
-                  : 'text-gray-600'
+                task.completed ? "text-gray-400 line-through" : "text-gray-600"
               }`}
             >
               {task.description}
             </p>
           )}
-          <p className="text-xs text-gray-400">
-            Last updated: {formattedDate}
-          </p>
+          <p className="text-xs text-gray-400">Last updated: {formattedDate}</p>
         </div>
 
         {/* Action Buttons */}

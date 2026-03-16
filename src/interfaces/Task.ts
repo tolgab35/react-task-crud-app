@@ -7,4 +7,4 @@ export interface Task {
   updatedAt: Date;
 }
 
-export type TaskInput = Omit<Task, 'id' | 'createdAt' | 'updatedAt'>;
+export type TaskInput = Omit<Task, "id" | "createdAt" | "updatedAt">;

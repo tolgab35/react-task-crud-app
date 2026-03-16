@@ -5,6 +5,7 @@ A modern, feature-rich task management application built with React, Vite, TypeS
 ## Features
 
 ✨ **Core Features:**
+
 - ✅ Add new tasks with title and description
 - ✅ View all tasks in a clean, organized list
 - ✅ Edit existing tasks
@@ -56,17 +57,20 @@ Configuration Files:
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 16+ and npm/yarn/pnpm installed
 - Git (for version control)
 
 ### Installation
 
 1. **Clone or navigate to the project:**
+
    ```bash
    cd react-task-crud-app
    ```
 
 2. **Install dependencies:**
+
    ```bash
    npm install
    # or
@@ -76,6 +80,7 @@ Configuration Files:
    ```
 
 3. **Start the development server:**
+
    ```bash
    npm run dev
    # or
@@ -105,18 +110,21 @@ npm run lint
 ## Usage Guide
 
 ### Adding a Task
+
 1. Enter a task title in the "Task Title" field (required)
 2. Optionally add a description
 3. Click "Add Task" button
 4. The new task appears in the task list
 
 ### Managing Tasks
+
 - **Complete Task**: Click the checkbox to mark as complete/incomplete
 - **Edit Task**: Click "Edit" button, modify the task, and click "Update Task"
 - **Delete Task**: Click "Delete" button to remove the task
 - **Cancel Editing**: Click "Cancel Editing" to stop editing mode
 
 ### Filtering Tasks
+
 - **All Tasks**: View all tasks
 - **Active**: View only incomplete tasks
 - **Completed**: View only completed tasks
@@ -126,6 +134,7 @@ Each filter shows the count of tasks in that category.
 ## Data Persistence
 
 All tasks are automatically saved to the browser's `localStorage`. This means:
+
 - ✅ Tasks persist after page refresh
 - ✅ Tasks persist across browser sessions
 - ✅ No backend server required
@@ -133,12 +142,14 @@ All tasks are automatically saved to the browser's `localStorage`. This means:
 - ⚠️ Clearing browser cache will delete all tasks
 
 **localStorage Limits:**
+
 - ~5-10MB per domain (varies by browser)
 - Sufficient for thousands of tasks
 
 ## Responsive Design
 
 The application is fully responsive and works great on:
+
 - 📱 Mobile phones (320px and up)
 - 📱 Tablets (768px and up)
 - 💻 Desktops (1024px and up)
@@ -150,6 +161,7 @@ The application is fully responsive and works great on:
 #### Option 1: Direct Git Integration
 
 1. **Push code to GitHub:**
+
    ```bash
    git init
    git add .
@@ -173,6 +185,7 @@ The application is fully responsive and works great on:
 #### Option 2: Manual Deployment
 
 1. **Build for production:**
+
    ```bash
    npm run build
    ```
@@ -190,6 +203,7 @@ The application is fully responsive and works great on:
 ### Deploy to Vercel
 
 1. **Install Vercel CLI:**
+
    ```bash
    npm install -g vercel
    ```
@@ -202,11 +216,12 @@ The application is fully responsive and works great on:
 ### Deploy to GitHub Pages
 
 1. **Update vite.config.ts:**
+
    ```typescript
    export default defineConfig({
-     base: '/react-task-crud-app/',
+     base: "/react-task-crud-app/",
      // ... rest of config
-   })
+   });
    ```
 
 2. **Add deployment script to package.json:**
@@ -223,6 +238,7 @@ The application is fully responsive and works great on:
 ### Adding New Features
 
 1. **Create new component:**
+
    ```typescript
    // src/components/NewComponent.tsx
    interface NewComponentProps {
@@ -251,6 +267,7 @@ The application is fully responsive and works great on:
 ### State Management
 
 The app uses local component state with `useState`. For larger applications, consider:
+
 - Context API for global state
 - Redux or Zustand for complex state
 - TanStack Query for server state
@@ -272,17 +289,20 @@ The app uses local component state with `useState`. For larger applications, con
 ## Troubleshooting
 
 ### Port 3000 already in use
+
 ```bash
 # Change port in vite.config.ts or run on different port
 npm run dev -- --port 3001
 ```
 
 ### Tasks not saving
+
 - Check if localStorage is enabled in your browser
 - Check browser console for errors
 - Ensure you're not in private/incognito mode (some browsers disable localStorage)
 
 ### Build fails
+
 ```bash
 # Clear node_modules and reinstall
 rm -rf node_modules
@@ -291,6 +311,7 @@ npm run build
 ```
 
 ### TypeScript errors
+
 - Ensure TypeScript version is 5.2+
 - Run `tsc --noEmit` to check for errors
 - Restart VS Code TypeScript server
@@ -298,23 +319,27 @@ npm run build
 ## Best Practices Implemented
 
 ✅ **React Best Practices:**
+
 - Functional components only
 - Hooks pattern (useState, useEffect)
 - Proper key usage in lists
 - Component composition
 
 ✅ **TypeScript:**
+
 - Strong typing for props and state
 - Interface definitions
 - Type safety throughout
 
 ✅ **Tailwind CSS:**
+
 - Utility-first approach
 - Responsive design with breakpoints
 - Custom color scheme
 - Consistent spacing and sizing
 
 ✅ **Performance:**
+
 - Efficient re-renders
 - localStorage caching
 - Optimized bundle size
@@ -342,6 +367,7 @@ MIT License - Feel free to use this project for personal or commercial purposes.
 ## Support
 
 For issues, questions, or suggestions:
+
 1. Check the Troubleshooting section
 2. Open an issue on GitHub
 3. Contact the development team

@@ -1,12 +1,12 @@
-import { Task } from '@/interfaces/Task';
-import { TaskItem } from './TaskItem';
+import { Task } from "@/interfaces/Task";
+import { TaskItem } from "./TaskItem";
 
 interface TaskListProps {
   tasks: Task[];
   onEdit: (task: Task) => void;
   onDelete: (id: string) => void;
   onToggle: (id: string) => void;
-  filter: 'all' | 'active' | 'completed';
+  filter: "all" | "active" | "completed";
 }
 
 export const TaskList: React.FC<TaskListProps> = ({
@@ -17,8 +17,8 @@ export const TaskList: React.FC<TaskListProps> = ({
   filter,
 }) => {
   const filteredTasks = tasks.filter((task) => {
-    if (filter === 'active') return !task.completed;
-    if (filter === 'completed') return task.completed;
+    if (filter === "active") return !task.completed;
+    if (filter === "completed") return task.completed;
     return true;
   });
 
@@ -52,8 +52,8 @@ export const TaskList: React.FC<TaskListProps> = ({
     return (
       <div className="bg-white rounded-lg shadow-md p-12 text-center">
         <p className="text-lg font-medium text-gray-500">
-          {filter === 'active' && 'No active tasks'}
-          {filter === 'completed' && 'No completed tasks'}
+          {filter === "active" && "No active tasks"}
+          {filter === "completed" && "No completed tasks"}
         </p>
       </div>
     );
@@ -63,7 +63,7 @@ export const TaskList: React.FC<TaskListProps> = ({
     <div>
       <div className="mb-4 text-sm text-gray-600">
         Showing {filteredTasks.length} of {tasks.length} task
-        {tasks.length !== 1 ? 's' : ''}
+        {tasks.length !== 1 ? "s" : ""}
       </div>
       <div className="space-y-2">
         {filteredTasks.map((task) => (

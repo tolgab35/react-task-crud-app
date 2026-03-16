@@ -1,6 +1,6 @@
 interface FilterBarProps {
-  activeFilter: 'all' | 'active' | 'completed';
-  onFilterChange: (filter: 'all' | 'active' | 'completed') => void;
+  activeFilter: "all" | "active" | "completed";
+  onFilterChange: (filter: "all" | "active" | "completed") => void;
   taskStats: {
     total: number;
     active: number;
@@ -13,10 +13,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onFilterChange,
   taskStats,
 }) => {
-  const filters: Array<{ key: 'all' | 'active' | 'completed'; label: string; count: number }> = [
-    { key: 'all', label: 'All Tasks', count: taskStats.total },
-    { key: 'active', label: 'Active', count: taskStats.active },
-    { key: 'completed', label: 'Completed', count: taskStats.completed },
+  const filters: Array<{
+    key: "all" | "active" | "completed";
+    label: string;
+    count: number;
+  }> = [
+    { key: "all", label: "All Tasks", count: taskStats.total },
+    { key: "active", label: "Active", count: taskStats.active },
+    { key: "completed", label: "Completed", count: taskStats.completed },
   ];
 
   return (
@@ -28,8 +32,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onFilterChange(key)}
             className={`px-4 py-2 rounded-lg font-medium transition duration-200 ${
               activeFilter === key
-                ? 'bg-primary text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
             }`}
           >
             {label} <span className="ml-1 text-sm">({count})</span>

@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
-import { Task, TaskInput } from '@/interfaces/Task';
-import { StorageService } from '@/services/StorageService';
-import { TaskForm } from '@/components/TaskForm';
-import { TaskList } from '@/components/TaskList';
-import { FilterBar } from '@/components/FilterBar';
+import { useState, useEffect } from "react";
+import { Task, TaskInput } from "@/interfaces/Task";
+import { StorageService } from "@/services/StorageService";
+import { TaskForm } from "@/components/TaskForm";
+import { TaskList } from "@/components/TaskList";
+import { FilterBar } from "@/components/FilterBar";
 
 export const HomePage: React.FC = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
+  const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
   const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   // Load tasks from localStorage on mount
@@ -29,7 +29,9 @@ export const HomePage: React.FC = () => {
 
     const updatedTask = StorageService.updateTask(editingTask.id, taskInput);
     if (updatedTask) {
-      setTasks(tasks.map(task => (task.id === editingTask.id ? updatedTask : task)));
+      setTasks(
+        tasks.map((task) => (task.id === editingTask.id ? updatedTask : task)),
+      );
       setEditingTask(null);
     }
   };
@@ -38,7 +40,7 @@ export const HomePage: React.FC = () => {
   const handleDeleteTask = (id: string) => {
     const success = StorageService.deleteTask(id);
     if (success) {
-      setTasks(tasks.filter(task => task.id !== id));
+      setTasks(tasks.filter((task) => task.id !== id));
       if (editingTask?.id === id) {
         setEditingTask(null);
       }
@@ -47,7 +49,7 @@ export const HomePage: React.FC = () => {
 
   // Handle toggling task completion status
   const handleToggleTask = (id: string) => {
-    const task = tasks.find(t => t.id === id);
+    const task = tasks.find((t) => t.id === id);
     if (!task) return;
 
     const updatedTask = StorageService.updateTask(id, {
@@ -57,7 +59,7 @@ export const HomePage: React.FC = () => {
     });
 
     if (updatedTask) {
-      setTasks(tasks.map(t => (t.id === id ? updatedTask : t)));
+      setTasks(tasks.map((t) => (t.id === id ? updatedTask : t)));
     }
   };
 
@@ -74,8 +76,8 @@ export const HomePage: React.FC = () => {
   // Calculate task statistics
   const taskStats = {
     total: tasks.length,
-    active: tasks.filter(t => !t.completed).length,
-    completed: tasks.filter(t => t.completed).length,
+    active: tasks.filter((t) => !t.completed).length,
+    completed: tasks.filter((t) => t.completed).length,
   };
 
   const onSubmit = editingTask ? handleUpdateTask : handleAddTask;
@@ -85,13 +87,17 @@ export const HomePage: React.FC = () => {
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">Task Manager</h1>
-          <p className="text-gray-600">Stay organized and keep track of your tasks</p>
+          <h1 className="text-4xl font-bold text-gray-800 mb-2">
+            Task Manager
+          </h1>
+          <p className="text-gray-600">
+            Stay organized and keep track of your tasks
+          </p>
         </div>
 
         {/* Task Form */}
-        <TaskForm 
-          onSubmit={onSubmit} 
+        <TaskForm
+          onSubmit={onSubmit}
           initialTask={editingTask ?? undefined}
           isEditing={!!editingTask}
         />
@@ -128,8 +134,9 @@ export const HomePage: React.FC = () => {
         {tasks.length > 0 && (
           <div className="mt-8 text-center text-sm text-gray-600">
             <p>
-              You have {taskStats.active} active task{taskStats.active !== 1 ? 's' : ''} and{' '}
-              {taskStats.completed} completed task{taskStats.completed !== 1 ? 's' : ''}
+              You have {taskStats.active} active task
+              {taskStats.active !== 1 ? "s" : ""} and {taskStats.completed}{" "}
+              completed task{taskStats.completed !== 1 ? "s" : ""}
             </p>
           </div>
         )}
